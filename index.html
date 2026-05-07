@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropVision — Real Estate Marketing & Project Management</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --accent-1: #6366f1;
+            --accent-2: #06b6d4;
+            --accent-3: #f97316;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-dark: #0f172a;
+            --text-mid: #475569;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body.lang-ar { font-family: 'Cairo', sans-serif; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 40px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 1px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mid);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--accent-1); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .lang-btn {
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--accent-1);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent-1);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-primary);
+            padding: 120px 40px 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -15%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text { max-width: 600px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge i { font-size: 10px; }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-mid);
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-1), #4f46e5);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-dark);
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-1);
+            color: var(--accent-1);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 4/5;
+            background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-card-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .hero-card-overlay .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .hero-card-overlay .address {
+            font-size: 13px;
+            color: var(--text-mid);
+            margin-top: 2px;
+        }
+
+        .floating-stat {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 14px 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            z-index: 5;
+        }
+
+        .floating-stat.top-left { top: 20px; left: -30px; }
+        .floating-stat.bottom-right { bottom: 80px; right: -20px; }
+
+        .floating-stat .number {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .floating-stat .label {
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            padding: 40px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+        }
+
+        .stat-item .stat-label {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 100px 40px;
+        }
+
+        .section-alt { background: var(--bg-secondary); }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-1);
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-top: 16px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image-wrap {
+            position: relative;
+        }
+
+        .about-image-wrap img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+        }
+
+        .about-image-wrap .accent-box {
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            z-index: 2;
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .about-text .about-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-mid);
+            margin-bottom: 30px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            border-color: var(--accent-1);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .about-feature i {
+            color: var(--accent-1);
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .about-feature span {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 32px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover::before { opacity: 1; }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: transparent;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .si-1 { background: rgba(99, 102, 241, 0.08); color: var(--accent-1); }
+        .si-2 { background: rgba(6, 182, 212, 0.08); color: var(--accent-2); }
+        .si-3 { background: rgba(249, 115, 22, 0.08); color: var(--accent-3); }
+
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-mid);
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+            border-color: transparent;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tag-blue { background: rgba(99, 102, 241, 0.08); color: var(--accent-1); }
+        .tag-cyan { background: rgba(6, 182, 212, 0.08); color: var(--accent-2); }
+        .tag-orange { background: rgba(249, 115, 22, 0.08); color: var(--accent-3); }
+
+        .project-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .project-info .location {
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            border-color: transparent;
+        }
+
+        .testimonial-stars {
+            color: #facc15;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-mid);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+        }
+
+        .ta-1 { background: linear-gradient(135deg, var(--accent-1), #818cf8); }
+        .ta-2 { background: linear-gradient(135deg, var(--accent-2), #22d3ee); }
+        .ta-3 { background: linear-gradient(135deg, var(--accent-3), #fb923c); }
+
+        .testimonial-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .testimonial-role {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .contact-info > p {
+            font-size: 16px;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-detail .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-1);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-detail .info-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .contact-detail .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .contact-form {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--bg-secondary);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-1);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.08);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 120px; }
+
+        .form-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-1), #4f46e5);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-brand .logo-footer {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        [dir="rtl"] .footer-col a:hover {
+            transform: translateX(-4px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-bottom: 0;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent-1);
+            color: white;
+            border-color: var(--accent-1);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* ===== MOBILE ===== */
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .hero-text { margin: 0 auto; }
+            .hero-desc { margin: 0 auto 40px; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { display: none; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .projects-grid { grid-template-columns: 1fr 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; max-width: 600px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 20px; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .section { padding: 60px 20px; }
+            .services-grid,
+            .projects-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .about-features { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+            .mobile-menu {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                padding: 24px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            }
+
+            .mobile-menu.active { display: block; }
+
+            .mobile-menu a {
+                display: block;
+                padding: 12px 0;
+                color: var(--text-dark);
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .mobile-menu a:last-child { border-bottom: none; }
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-1), #4f46e5);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent-1);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Smooth page load */
+        .page-wrapper {
+            opacity: 0;
+            animation: pageIn 0.8s ease 0.3s forwards;
+        }
+
+        @keyframes pageIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <div class="page-wrapper">
+
+        <!-- Navbar -->
+        <nav class="navbar" id="navbar">
+            <div class="logo" id="logoText">PropVision</div>
+
+            <ul class="nav-links">
+                <li><a href="#home" data-key="navHome">Home</a></li>
+                <li><a href="#about" data-key="navAbout">About</a></li>
+                <li><a href="#services" data-key="navServices">Services</a></li>
+                <li><a href="#projects" data-key="navProjects">Projects</a></li>
+                <li><a href="#testimonials" data-key="navReviews">Reviews</a></li>
+                <li><a href="#contact" data-key="navContact">Contact</a></li>
+                <li><button class="lang-btn" id="langToggle">العربية</button></li>
+            </ul>
+
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="lang-btn" id="langToggleMobile" style="display:none;">العربية</button>
+                <button class="mobile-toggle" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" data-key="navHome">Home</a>
+            <a href="#about" data-key="navAbout">About</a>
+            <a href="#services" data-key="navServices">Services</a>
+            <a href="#projects" data-key="navProjects">Projects</a>
+            <a href="#testimonials" data-key="navReviews">Reviews</a>
+            <a href="#contact" data-key="navContact">Contact</a>
+            <a href="#" id="langLinkMobile" data-key="navHome" style="color:var(--accent-1);">Switch to العربية</a>
+        </div>
+
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-up">
+                    <div class="hero-badge">
+                        <i class="fas fa-sparkles"></i>
+                        <span data-key="heroBadge">Real Estate Marketing & Project Management</span>
+                    </div>
+                    <h1 data-key="heroTitle">Building Tomorrow's <span class="highlight">Landmarks</span> Today</h1>
+                    <p class="hero-desc" data-key="heroDesc">We blend strategic marketing with precision project management to deliver exceptional real estate experiences that exceed expectations.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn-primary" data-key="heroBtn1">Explore Projects <i class="fas fa-arrow-right"></i></a>
+                        <a href="#contact" class="btn-secondary" data-key="heroBtn2">Get in Touch</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+                    <div class="floating-stat top-left" data-aos="fade-down" data-aos-delay="600">
+                        <div class="number">500+</div>
+                        <div class="label" data-key="floatStat1">Projects Delivered</div>
+                    </div>
+
+                    <div class="hero-card">
+                        <img src="https://picsum.photos/seed/luxury1/800/1000" alt="Luxury Property">
+                        <div class="hero-card-overlay">
+                            <div class="price" data-key="heroCardPrice">Starting from $1.2M</div>
+                            <div class="address" data-key="heroCardAddress"><i class="fas fa-location-dot"></i> Marina Bay, Waterfront</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-stat bottom-right" data-aos="fade-up" data-aos-delay="800">
+                        <div class="number">98%</div>
+                        <div class="label" data-key="floatStat2">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up">
+                    <div class="stat-number" data-key="stat1Num">$2.5B+</div>
+                    <div class="stat-label" data-key="stat1Label">Total Sales Volume</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label" data-key="stat2Label">Projects Completed</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label" data-key="stat3Label">Years of Excellence</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number">35+</div>
+                    <div class="stat-label" data-key="stat4Label">Cities Worldwide</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="about-grid">
+                <div class="about-image-wrap" data-aos="fade-right">
+                    <img src="https://picsum.photos/seed/office2/800/600" alt="Our Team">
+                    <div class="accent-box">12+</div>
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <div class="section-tag" data-key="aboutTag">About Us</div>
+                    <h2 class="about-title" data-key="aboutTitle">Where Vision Meets Precision Execution</h2>
+                    <p data-key="aboutDesc">We are a premier real estate marketing and project management firm that transforms ambitious visions into tangible, high-value developments. Our team of seasoned professionals combines deep market insights with innovative strategies to deliver results that redefine industry standards.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-bullseye"></i>
+                            <span data-key="aboutF1">Strategic Vision</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-chart-pie"></i>
+                            <span data-key="aboutF2">Market Intelligence</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-gem"></i>
+                            <span data-key="aboutF3">Premium Quality</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-clock"></i>
+                            <span data-key="aboutF4">On-Time Delivery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section section-alt">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-tag" data-key="servicesTag">What We Do</div>
+                <h2 data-key="servicesTitle">Services That Drive Results</h2>
+                <p data-key="servicesDesc">Comprehensive solutions tailored to elevate every aspect of your real estate journey.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon si-1"><i class="fas fa-rocket"></i></div>
+                    <h3 data-key="s1Title">Real Estate Marketing</h3>
+                    <p data-key="s1Desc">Strategic digital campaigns, luxury branding, and targeted outreach that connect premium properties with the right audience.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon si-2"><i class="fas fa-diagram-project"></i></div>
+                    <h3 data-key="s2Title">Project Management</h3>
+                    <p data-key="s2Desc">End-to-end oversight from concept to completion. We manage timelines, budgets, and quality with unwavering precision.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon si-3"><i class="fas fa-coins"></i></div>
+                    <h3 data-key="s3Title">Investment Consulting</h3>
+                    <p data-key="s3Desc">Data-backed analysis and market research to guide your real estate investments toward maximum returns.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-tag" data-key="projectsTag">Portfolio</div>
+                <h2 data-key="projectsTitle">Featured Projects</h2>
+                <p data-key="projectsDesc">Explore our curated collection of landmark developments across the globe.</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-img">
+                        <img src="https://picsum.photos/seed/azure/600/400" alt="Azure Residences">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag tag-blue" data-key="p1Tag">Luxury Residential</span>
+                        <h3 data-key="p1Title">Azure Residences</h3>
+                        <div class="location"><i class="fas fa-location-dot"></i> <span data-key="p1Loc">Dubai Marina, UAE</span></div>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-img">
+                        <img src="https://picsum.photos/seed/skyline/600/400" alt="Skyline Tower">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag tag-cyan" data-key="p2Tag">Commercial</span>
+                        <h3 data-key="p2Title">Skyline Tower</h3>
+                        <div class="location"><i class="fas fa-location-dot"></i> <span data-key="p2Loc">Financial District, Riyadh</span></div>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-img">
+                        <img src="https://picsum.photos/seed/palms/600/400" alt="The Palms Villas">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag tag-orange" data-key="p3Tag">Villas</span>
+                        <h3 data-key="p3Title">The Palms Villas</h3>
+                        <div class="location"><i class="fas fa-location-dot"></i> <span data-key="p3Loc">Coastal Bay, Cairo</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="section section-alt">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-tag" data-key="testiTag">Testimonials</div>
+                <h2 data-key="testiTitle">What Our Clients Say</h2>
+                <p data-key="testiDesc">Trusted by developers, investors, and homeowners worldwide.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text" data-key="t1Text">"PropVision took our development from concept to sold-out in record time. Their marketing strategy is simply world-class."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar ta-1">AK</div>
+                        <div>
+                            <div class="testimonial-name">Ahmed Al-Khalidi</div>
+                            <div class="testimonial-role" data-key="t1Role">CEO, Horizon Developments</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text" data-key="t2Text">"Their project management team is exceptional. Every milestone was hit on time and the quality exceeded our expectations."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar ta-2">SM</div>
+                        <div>
+                            <div class="testimonial-name">Sarah Mitchell</div>
+                            <div class="testimonial-role" data-key="t2Role">Director, Atlas Properties</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text" data-key="t3Text">"The investment insights from PropVision helped us make informed decisions that resulted in 40% higher ROI on our portfolio."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar ta-3">OM</div>
+                        <div>
+                            <div class="testimonial-name">Omar Mansour</div>
+                            <div class="testimonial-role" data-key="t3Role">Investor, Private Equity</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="section-tag" data-key="contactTag">Contact Us</div>
+                    <h3 data-key="contactTitle">Let's Create Something Remarkable</h3>
+                    <p data-key="contactDesc">Whether you're planning a new development or looking to market an existing property, our team is ready to help you achieve outstanding results.</p>
+
+                    <div class="contact-detail">
+                        <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="info-label" data-key="cEmailLabel">Email</div>
+                            <div class="info-value">hello@propvision.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon-box"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div class="info-label" data-key="cPhoneLabel">Phone</div>
+                            <div class="info-value">+971 4 123 4567</div>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon-box"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <div class="info-label" data-key="cAddrLabel">Office</div>
+                            <div class="info-value" data-key="cAddrValue">Level 25, Business Bay Tower, Dubai</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" data-aos="fade-left" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-key="fName">Full Name</label>
+                            <input type="text" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="fEmail">Email Address</label>
+                            <input type="email" placeholder="" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-key="fSubject">Subject</label>
+                        <input type="text" placeholder="" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-key="fMessage">Message</label>
+                        <textarea placeholder="" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit" data-key="fBtn">Send Message <i class="fas fa-paper-plane" style="margin-right:8px;"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-footer" id="footerLogo">PropVision</div>
+                    <p data-key="footerDesc">Your trusted partner in real estate marketing and project management. Building tomorrow's landmarks today.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-key="footerCompany">Company</h4>
+                    <a href="#about" data-key="navAbout">About</a>
+                    <a href="#services" data-key="navServices">Services</a>
+                    <a href="#" data-key="footerCareers">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-key="footerServices">Services</h4>
+                    <a href="#" data-key="s1Title">Real Estate Marketing</a>
+                    <a href="#" data-key="s2Title">Project Management</a>
+                    <a href="#" data-key="s3Title">Investment Consulting</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-key="footerSupport">Support</h4>
+                    <a href="#contact" data-key="navContact">Contact</a>
+                    <a href="#" data-key="footerPrivacy">Privacy Policy</a>
+                    <a href="#" data-key="footerTerms">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 PropVision. <span data-key="footerRights">All rights reserved.</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- AOS Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        // ===== TRANSLATIONS =====
+        const T = {
+            en: {
+                navHome: "Home",
+                navAbout: "About",
+                navServices: "Services",
+                navProjects: "Projects",
+                navReviews: "Reviews",
+                navContact: "Contact",
+                heroBadge: "Real Estate Marketing & Project Management",
+                heroTitle: 'Building Tomorrow\'s <span class="highlight">Landmarks</span> Today',
+                heroDesc: "We blend strategic marketing with precision project management to deliver exceptional real estate experiences that exceed expectations.",
+                heroBtn1: "Explore Projects",
+                heroBtn2: "Get in Touch",
+                heroCardPrice: "Starting from $1.2M",
+                heroCardAddress: "Marina Bay, Waterfront",
+                floatStat1: "Projects Delivered",
+                floatStat2: "Client Satisfaction",
+                stat1Num: "$2.5B+",
+                stat1Label: "Total Sales Volume",
+                stat2Label: "Projects Completed",
+                stat3Label: "Years of Excellence",
+                stat4Label: "Cities Worldwide",
+                aboutTag: "About Us",
+                aboutTitle: "Where Vision Meets Precision Execution",
+                aboutDesc: "We are a premier real estate marketing and project management firm that transforms ambitious visions into tangible, high-value developments. Our team of seasoned professionals combines deep market insights with innovative strategies to deliver results that redefine industry standards.",
+                aboutF1: "Strategic Vision",
+                aboutF2: "Market Intelligence",
+                aboutF3: "Premium Quality",
+                aboutF4: "On-Time Delivery",
+                servicesTag: "What We Do",
+                servicesTitle: "Services That Drive Results",
+                servicesDesc: "Comprehensive solutions tailored to elevate every aspect of your real estate journey.",
+                s1Title: "Real Estate Marketing",
+                s1Desc: "Strategic digital campaigns, luxury branding, and targeted outreach that connect premium properties with the right audience.",
+                s2Title: "Project Management",
+                s2Desc: "End-to-end oversight from concept to completion. We manage timelines, budgets, and quality with unwavering precision.",
+                s3Title: "Investment Consulting",
+                s3Desc: "Data-backed analysis and market research to guide your real estate investments toward maximum returns.",
+                projectsTag: "Portfolio",
+                projectsTitle: "Featured Projects",
+                projectsDesc: "Explore our curated collection of landmark developments across the globe.",
+                p1Tag: "Luxury Residential",
+                p1Title: "Azure Residences",
+                p1Loc: "Dubai Marina, UAE",
+                p2Tag: "Commercial",
+                p2Title: "Skyline Tower",
+                p2Loc: "Financial District, Riyadh",
+                p3Tag: "Villas",
+                p3Title: "The Palms Villas",
+                p3Loc: "Coastal Bay, Cairo",
+                testiTag: "Testimonials",
+                testiTitle: "What Our Clients Say",
+                testiDesc: "Trusted by developers, investors, and homeowners worldwide.",
+                t1Text: "\"PropVision took our development from concept to sold-out in record time. Their marketing strategy is simply world-class.\"",
+                t1Role: "CEO, Horizon Developments",
+                t2Text: "\"Their project management team is exceptional. Every milestone was hit on time and the quality exceeded our expectations.\"",
+                t2Role: "Director, Atlas Properties",
+                t3Text: "\"The investment insights from PropVision helped us make informed decisions that resulted in 40% higher ROI on our portfolio.\"",
+                t3Role: "Investor, Private Equity",
+                contactTag: "Contact Us",
+                contactTitle: "Let's Create Something Remarkable",
+                contactDesc: "Whether you're planning a new development or looking to market an existing property, our team is ready to help you achieve outstanding results.",
+                cEmailLabel: "Email",
+                cPhoneLabel: "Phone",
+                cAddrLabel: "Office",
+                cAddrValue: "Level 25, Business Bay Tower, Dubai",
+                fName: "Full Name",
+                fEmail: "Email Address",
+                fSubject: "Subject",
+                fMessage: "Message",
+                fBtn: "Send Message",
+                footerDesc: "Your trusted partner in real estate marketing and project management. Building tomorrow's landmarks today.",
+                footerCompany: "Company",
+                footerServices: "Services",
+                footerSupport: "Support",
+                footerCareers: "Careers",
+                footerPrivacy: "Privacy Policy",
+                footerTerms: "Terms of Service",
+                footerRights: "All rights reserved.",
+                langBtn: "العربية",
+                heroArrowIcon: '<i class="fas fa-arrow-right"></i>',
+                formIcon: '<i class="fas fa-paper-plane" style="margin-right:8px;"></i>'
+            },
+            ar: {
+                navHome: "الرئيسية",
+                navAbout: "من نحن",
+                navServices: "خدماتنا",
+                navProjects: "مشاريعنا",
+                navReviews: "آراء العملاء",
+                navContact: "تواصل معنا",
+                heroBadge: "تسويق عقاري وإدارة مشاريع",
+                heroTitle: 'نبني معالم الغد <span class="highlight">اليوم</span>',
+                heroDesc: "نمزج بين التسويق الاستراتيجي والإدارة الدقيقة للمشاريع لتقديم تجارب عقارية استثنائية تتجاوز التوقعات.",
+                heroBtn1: "استكشف المشاريع",
+                heroBtn2: "تواصل معنا",
+                heroCardPrice: "يبدأ من 1.2 مليون دولار",
+                heroCardAddress: "مارينا باي، الواجهة البحرية",
+                floatStat1: "مشروع تم تسليمه",
+                floatStat2: "رضا العملاء",
+                stat1Num: "+2.5 مليار",
+                stat1Label: "إجمالي حجم المبيعات",
+                stat2Label: "مشروع مكتمل",
+                stat3Label: "سنوات من التميز",
+                stat4Label: "مدينة حول العالم",
+                aboutTag: "من نحن",
+                aboutTitle: "حيث تلتقي الرؤية بالتنفيذ الدقيق",
+                aboutDesc: "نحن شركة رائدة في التسويق العقاري وإدارة المشاريع تحول الرؤى الطموحة إلى تطويرات ملموسة عالية القيمة. يجمع فريقنا من المحترفين المتمرسين بين الرؤى السوقية العميقة والاستراتيجيات المبتكرة لتحقيق نتائج تعيد تعريف معايير الصناعة.",
+                aboutF1: "رؤية استراتيجية",
+                aboutF2: "ذكاء السوق",
+                aboutF3: "جودة فاخرة",
+                aboutF4: "تسليم في الموعد",
+                servicesTag: "ماذا نقدم",
+                servicesTitle: "خدمات تحقق النتائج",
+                servicesDesc: "حلول شاملة مصممة للارتقاء بكل جانب من رحلتك العقارية.",
+                s1Title: "التسويق العقاري",
+                s1Desc: "حملات رقمية استراتيجية وعلامات تجارية فاخرة واستهداف دقيق يربط العقارات المتميزة بالجمهور المناسب.",
+                s2Title: "إدارة المشاريع",
+                s2Desc: "إشراف شامل من الفكرة حتى التسليم. ندير الجداول الزمنية والميزانيات والجودة بدقة متناهية.",
+                s3Title: "الاستشارات الاستثمارية",
+                s3Desc: "تحليلات مدعومة بالبيانات وأبحاث سوقية لتوجيه استثماراتك العقارية نحو أقصى عائد.",
+                projectsTag: "معرض الأعمال",
+                projectsTitle: "مشاريع مميزة",
+                projectsDesc: "استكشف مجموعتنا المنتقاة من المشاريع البارزة حول العالم.",
+                p1Tag: "سكني فاخر",
+                p1Title: "أزور ريزيدنسز",
+                p1Loc: "دبي مارينا، الإمارات",
+                p2Tag: "تجاري",
+                p2Title: "برج سكايلاين",
+                p2Loc: "الحي المالي، الرياض",
+                p3Tag: "فلل",
+                p3Title: "ذا بالمز فيلاز",
+                p3Loc: "الخليج الساحلي، القاهرة",
+                testiTag: "آراء العملاء",
+                testiTitle: "ماذا يقول عملاؤنا",
+                testiDesc: "موثوق من المطورين والمستثمرين ومالكي المنازل حول العالم.",
+                t1Text: "\"حولت PropVision مشروعنا من مجرد فكرة إلى مشروع يباع بالكامل في وقت قياسي. استراتيجيتهم التسويقية عالمية المستوى بكل معنى.\"",
+                t1Role: "الرئيس التنفيذي، Horizon Developments",
+                t2Text: "\"فريق إدارة المشاريع لديهم استثنائي. تم تحقيق كل مرحلة في الوقت المحدد والجودة فاقت توقعاتنا.\"",
+                t2Role: "المديرة، Atlas Properties",
+                t3Text: "\"الرؤى الاستثمارية من PropVision ساعدتنا في اتخاذ قرارات مدروسة أدت إلى عائد استثمار أعلى بنسبة 40% على محفظتنا.\"",
+                t3Role: "مستثمر، Private Equity",
+                contactTag: "تواصل معنا",
+                contactTitle: "لنصنع شيئاً استثنائياً",
+                contactDesc: "سواء كنت تخطط لمشروع جديد أو تبحث عن تسويق عقار قائم، فريقنا جاهز لمساعدتك في تحقيق نتائج متميزة.",
+                cEmailLabel: "البريد الإلكتروني",
+                cPhoneLabel: "الهاتف",
+                cAddrLabel: "المكتب",
+                cAddrValue: "الدور 25، برج بيزنس باي، دبي",
+                fName: "الاسم الكامل",
+                fEmail: "البريد الإلكتروني",
+                fSubject: "الموضوع",
+                fMessage: "الرسالة",
+                fBtn: "إرسال الرسالة",
+                footerDesc: "شريكك الموثوق في التسويق العقاري وإدارة المشاريع. نبني معالم الغد اليوم.",
+                footerCompany: "الشركة",
+                footerServices: "الخدمات",
+                footerSupport: "الدعم",
+                footerCareers: "الوظائف",
+                footerPrivacy: "سياسة الخصوصية",
+                footerTerms: "شروط الاستخدام",
+                footerRights: "جميع الحقوق محفوظة.",
+                langBtn: "English",
+                heroArrowIcon: '<i class="fas fa-arrow-left"></i>',
+                formIcon: '<i class="fas fa-paper-plane" style="margin-left:8px;"></i>'
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = T[lang];
+            const html = document.documentElement;
+
+            html.lang = lang;
+            html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.body.classList.toggle('lang-ar', lang === 'ar');
+
+            // Update all data-key elements
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (t[key] !== undefined) {
+                    el.innerHTML = t[key];
+                }
+            });
+
+            // Update logo
+            document.getElementById('logoText').textContent = lang === 'ar' ? 'بروب فيجن' : 'PropVision';
+            document.getElementById('footerLogo').textContent = lang === 'ar' ? 'بروب فيجن' : 'PropVision';
+
+            // Update lang buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.textContent = t.langBtn;
+            });
+
+            // Update mobile lang link
+            const langLink = document.getElementById('langLinkMobile');
+            if (langLink) {
+                langLink.textContent = lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية';
+                langLink.setAttribute('data-key', 'langBtn');
+            }
+        }
+
+        function toggleLang() {
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            document.body.style.opacity = '0.4';
+            setTimeout(() => {
+                setLanguage(newLang);
+                document.body.style.opacity = '1';
+            }, 200);
+        }
+
+        // ===== EVENT LISTENERS =====
+        document.getElementById('langToggle').addEventListener('click', toggleLang);
+        document.getElementById('langToggleMobile').addEventListener('click', toggleLang);
+        document.getElementById('langLinkMobile').addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleLang();
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const scrollBtn = document.getElementById('scrollTop');
+
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 400) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const langToggleMobile = document.getElementById('langToggleMobile');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        mobileMenu.querySelectorAll('a:not(#langLinkMobile)').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Show mobile lang button on mobile
+        function checkMobile() {
+            if (window.innerWidth <= 768) {
+                langToggleMobile.style.display = 'inline-block';
+            } else {
+                langToggleMobile.style.display = 'none';
+            }
+        }
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            // Hide preloader
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 500);
+
+            setLanguage('en');
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 80,
+                easing: 'ease-out-cubic'
+            });
+        });
+    </script>
+</body>
+</html>
